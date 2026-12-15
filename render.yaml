@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ielts-listening-lab
+    runtime: python
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: APP_USER
+        value: cristian
+      - key: APP_PASSWORD
+        generateValue: true
